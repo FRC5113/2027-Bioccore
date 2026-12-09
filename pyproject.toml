@@ -1,0 +1,49 @@
+#
+# Use this configuration file to control what RobotPy packages are installed
+# on your SystemCore
+#
+
+[tool.robotpy]
+
+# Version of robotpy this project depends on
+robotpy_version = "2027.0.0a8"
+
+# Which optional robotpy components should be installed?
+# -> equivalent to `pip install robotpy[extra1, ...]
+components = [
+    "apriltag",
+    "commands2",
+    "sim",
+]
+
+# Other pip packages to install, such as vendor packages (each element
+# is equivalent to a line in requirements.txt)
+requires = [    
+    "numpy~=2.3",
+    "phoenix6==26.70.0a2",
+    "robotpy==2027.0.0a8",
+    "robotpy-cscore==2027.0.0a8",
+    "robotpy-fields==2027.0.0a8",
+    ]
+
+
+[project]
+name = "2027-bioccore"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ryanforce08", email = "rradtke1208@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "numpy~=2.3",
+    "phoenix6==26.70.0a2",
+    "robotpy[apriltag,commands2,sim]==2027.0.0a8",
+    "robotpy-cscore==2027.0.0a8",
+    "robotpy-fields==2027.0.0a8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
