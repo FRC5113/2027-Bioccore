@@ -1,0 +1,74 @@
+[
+  {
+    "name": "\/Preferences\/top_speed",
+    "type": "double",
+    "value": 4.7,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/top_omega",
+    "type": "double",
+    "value": 6,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/translation_kP",
+    "type": "double",
+    "value": 5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/translation_kI",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/translation_kD",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/rotation_kP",
+    "type": "double",
+    "value": 3,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/rotation_kI",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/rotation_kD",
+    "type": "double",
+    "value": 0,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/rotation_kMaxV",
+    "type": "double",
+    "value": 8,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/rotation_kMaxA",
+    "type": "double",
+    "value": 40,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/rotation_kMinInput",
+    "type": "double",
+    "value": -3.141592653589793,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/rotation_kMaxInput",
+    "type": "double",
+    "value": 3.141592653589793,
+    "properties": {"persistent": true}
+  }
+]

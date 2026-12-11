@@ -9,20 +9,24 @@ resolution-markers = [
 [[package]]
 name = "2027-bioccore"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
+    { name = "msgpack" },
     { name = "numpy" },
+    { name = "opencv-python", marker = "platform_machine != 'roborio'" },
     { name = "phoenix6" },
-    { name = "robotpy" },
+    { name = "robotpy", extra = ["apriltag", "commands2", "sim"] },
     { name = "robotpy-cscore" },
     { name = "robotpy-fields" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "msgpack", specifier = ">=1.2.4" },
     { name = "numpy", specifier = "~=2.3" },
+    { name = "opencv-python", marker = "platform_machine != 'roborio'" },
     { name = "phoenix6", specifier = "==26.70.0a2" },
-    { name = "robotpy", specifier = "==2027.0.0a8" },
+    { name = "robotpy", extras = ["apriltag", "commands2", "sim"], specifier = "==2027.0.0a8" },
     { name = "robotpy-cscore", specifier = "==2027.0.0a8" },
     { name = "robotpy-fields", specifier = "==2027.0.0a8" },
 ]
@@ -185,6 +189,37 @@ wheels = [
 ]
 
 [[package]]
+name = "msgpack"
+version = "1.2.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cc/52/1ec7ead2c7528bf3d1db73e886fa4df10f9e6f0eb7854a448b7090cfcef7/msgpack-1.2.4.tar.gz", hash = "sha256:475c44e12f2a5de766a8448783f149c9b33f3f49b88953c6cd739a77d93c732c", size = 197764, upload-time = "2026-10-26T17:55:48.593Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d0/d8/0465d475c1a7063af1a1fb4f8c69e0dd661c4dd172055c9757a343a07d5d/msgpack-1.2.4-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:765584b93ed6f0b561f0c56e9735f24945c0682f857c9b3ee3b4caad9c32f66a", size = 92449, upload-time = "2026-10-26T17:55:13.665Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/d0/5220a8a53579dda39f3526394ba5b7eafc28736085f2626deda7fcd22cd1/msgpack-1.2.4-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:0221748c30ace75fde0dec8c470abe65fb5374cd4f37adb9db6aca7a3c362c0a", size = 91209, upload-time = "2026-10-26T17:55:14.913Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/98/f151742eba413503074a10d8f636bf03dd4f3f7cba29689767a35d19bd1c/msgpack-1.2.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:c5917972ce1bf5f85f761031e00dab6fe0ad9f880cb3d2d43ed74b330c850400", size = 455713, upload-time = "2026-10-26T17:55:16.406Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/54/890510a2c9841aff63258e085d15d4e140c7eef559d4da81ef2d2d867436/msgpack-1.2.4-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e7ae8cf6012372cecb43016132d1b87ccc2ebb8ae5ab5078687399e82423386a", size = 466177, upload-time = "2026-10-26T17:55:18.351Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/41/a6f20d7c2c380fb072b95ffc5b865a1d62eaf49d77fbee44466c45a1a8de/msgpack-1.2.4-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:e78c66cf97ac5675037f705ca433ad98ac9177f9523e7fdbb34e486ae29044c8", size = 424398, upload-time = "2026-10-26T17:55:19.979Z" },
+    { url = "https://files.pythonhosted.org/packages/89/86/fa9559961f2b0d498e6cefa226298ddee2b896cb223449c211702bc34071/msgpack-1.2.4-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:59887281c3c163a7afff7dffaaad2f78cd2b513b7e1a7843f1ee8e7cd6a94231", size = 445686, upload-time = "2026-10-26T17:55:21.775Z" },
+    { url = "https://files.pythonhosted.org/packages/39/23/5a9d94036cdd77d4310bbb7cfaf3ccd1f087c4a5d5a4befec4361c5fc0dc/msgpack-1.2.4-cp315-cp315-musllinux_1_2_riscv64.whl", hash = "sha256:9f46e70c8d22e96856967ab9d80c51dcf5bc63133e4da2d66fab64c0d4119b82", size = 422096, upload-time = "2026-10-26T17:55:24Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/4b/86a5384112509a94ff6e20028aba6845138743effb7c6617e959ad1256ab/msgpack-1.2.4-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:0a1fd6c31952155b7cd01061288c70303e6554ae855244dfb38a897fd94f8749", size = 463407, upload-time = "2026-10-26T17:55:26.146Z" },
+    { url = "https://files.pythonhosted.org/packages/f4/cf/14db289e0ad531e22ce0f03284865f81d14fbc80bf3f79d3b1714bcf76cf/msgpack-1.2.4-cp315-cp315-pyemscripten_2026_5_wasm32.whl", hash = "sha256:b1f08ec826417e3c8dc3edadb50f38debba033af6cb849229f0eac72f80f2342", size = 53743, upload-time = "2026-10-26T17:55:27.497Z" },
+    { url = "https://files.pythonhosted.org/packages/46/72/a76fc90b51503c0bdacbc7fc823aa6fa62d40596ac47f9ea8492d6f95a34/msgpack-1.2.4-cp315-cp315-win32.whl", hash = "sha256:e8ba23c838739fe929e868095171e71f2f38d6ce0fcf5840b576fb82648e58e6", size = 70780, upload-time = "2026-10-26T17:55:28.705Z" },
+    { url = "https://files.pythonhosted.org/packages/58/a7/fa9d4a1b5dfead83ea6e03b4007041a5da988c25eb941d42612e0211d3c0/msgpack-1.2.4-cp315-cp315-win_amd64.whl", hash = "sha256:67310606cf2528a6dc3ece1298dcd5cc6c57add148b16d22c5111138aa84820c", size = 78288, upload-time = "2026-10-26T17:55:29.928Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/f3/8163d7938a8fe003952fe2719ddb31da71998559bbe290c55ffe622b886b/msgpack-1.2.4-cp315-cp315-win_arm64.whl", hash = "sha256:ce76e7a7c11459157887a8dadf07c107ff74eca98cf914f0de6ee7ab4b47104d", size = 74235, upload-time = "2026-10-26T17:55:31.112Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/fa/37c3219b250d81bee788c0dd78ae2fc673db2da1c21ae51f7982d85698f7/msgpack-1.2.4-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:fb9ddbf23b8c6e89752af399fcf4daed60055e239cda44c6acfaa76d19331e8c", size = 93793, upload-time = "2026-10-26T17:55:32.304Z" },
+    { url = "https://files.pythonhosted.org/packages/83/9f/b8afcd20d32cf4be1fa3c327e997656d6d446e667452b0fcc66b91710e82/msgpack-1.2.4-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:e283cf563166c21762131b88e3870ee2ec57757b08a8736929757b5a67541061", size = 94746, upload-time = "2026-10-26T17:55:33.624Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/4f/03348d381fcbbc2685356833408cc7e9d2af0fe0775926935a2889650f64/msgpack-1.2.4-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:40e91bf8325f492e8eb3c3aa6de06b20593c225336bb52b585c913d7c1da025b", size = 468480, upload-time = "2026-10-26T17:55:34.991Z" },
+    { url = "https://files.pythonhosted.org/packages/16/46/e54af8d9a51fb562e068e69a0d75a51e9c2fedec49f911f888515f5477ab/msgpack-1.2.4-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cfa86432bf329d6b976f5a00ad4c9064fd51736e4967a52526750236345cc2da", size = 470064, upload-time = "2026-10-26T17:55:36.615Z" },
+    { url = "https://files.pythonhosted.org/packages/74/f5/8f9a6b3af1d803e832b11017c8dad44d761fefdb91dba04ee58cb51838da/msgpack-1.2.4-cp315-cp315t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:42e0a7dc26df739149478585d4264338b4d330f24b3e3b57d5aa89e48866e8ab", size = 421267, upload-time = "2026-10-26T17:55:38.076Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/8f/7302b0d18eadbbfef9be1dbbdc49905f7f3b847200c3e47068d093976be4/msgpack-1.2.4-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:8e680367090a58c966052d61418cc943111863538fd82471d61fca5271d911e1", size = 451244, upload-time = "2026-10-26T17:55:39.639Z" },
+    { url = "https://files.pythonhosted.org/packages/36/c6/05717fb56b510b5e974446f2cb8e9b26fa4347fafc0c5927745b176939b3/msgpack-1.2.4-cp315-cp315t-musllinux_1_2_riscv64.whl", hash = "sha256:a6c9926f8871b261622fe6b599db72c69be5bca8fdc0976886f9a531a301dee9", size = 420273, upload-time = "2026-10-26T17:55:41.488Z" },
+    { url = "https://files.pythonhosted.org/packages/05/d9/a19077d664c37319097e16ba8de14e6b3a2edcc8ee78a2069c0808e38960/msgpack-1.2.4-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:c50bac325dbf1a9c80e10da6dbd1100d7082f6b12e153084501e18e86cd3a037", size = 460421, upload-time = "2026-10-26T17:55:43.223Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/bd/0e2033a7435f8d2311be37363fedc88bdfa9fd95c364ee8ac3216eb63e36/msgpack-1.2.4-cp315-cp315t-win32.whl", hash = "sha256:34051de19ae532ba47fcab5b0abd08c25c7a64ff763ad819f18764d45f3c2c81", size = 76256, upload-time = "2026-10-26T17:55:44.588Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/3f/aa7265f25dafb6af7567a1a7d0a95c5566803db2226c5e084dc5850cfd96/msgpack-1.2.4-cp315-cp315t-win_amd64.whl", hash = "sha256:6ad2f0808099d4281208ff2c756efa958a55a7c8eb21fe1c7052b95c584f02f1", size = 83939, upload-time = "2026-10-26T17:55:45.773Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/f2/c53904c4bc3da828fb75678bf489ece808a277affa73f8a7a91dfb7c5851/msgpack-1.2.4-cp315-cp315t-win_arm64.whl", hash = "sha256:e38d854f1c60e94f46d998765201126338bde3fe1b029be0d849094bcbef72c2", size = 77995, upload-time = "2026-10-26T17:55:47.016Z" },
+]
+
+[[package]]
 name = "msvc-runtime"
 version = "14.51.36231"
 source = { registry = "https://pypi.org/simple" }
@@ -225,6 +260,26 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/99/3a/ab02c902cb380d0b950eccda4f0b67ac4f66ba490c98756d38adc4b3ccb5/numpy-2.5.5-cp315-cp315t-win32.whl", hash = "sha256:b5d08742de581c9eb61102768ccca125a2982913de399611b56981a07278de74", size = 6344124, upload-time = "2026-11-15T21:32:22.058Z" },
     { url = "https://files.pythonhosted.org/packages/fd/49/b04b1f12231e6fbcf26fd5e7949f629530e11c46a6fcd91923f61b017243/numpy-2.5.5-cp315-cp315t-win_amd64.whl", hash = "sha256:410eab02c6718cb42d06ccbb8604659f3522d2ce06ae70cacd5042092659f5af", size = 12898288, upload-time = "2026-11-15T21:32:23.871Z" },
     { url = "https://files.pythonhosted.org/packages/36/7b/935a5896b0bd441c6dd6da81f39bc5ebf8d5da891b7dcff768e1e1c088b5/numpy-2.5.5-cp315-cp315t-win_arm64.whl", hash = "sha256:b6ecbc1ff292c6799067d8064a4dd35cd25ba9d1a24aa41dd635d701691a49b5", size = 10891314, upload-time = "2026-11-15T21:32:26.357Z" },
+]
+
+[[package]]
+name = "opencv-python"
+version = "5.1.0.95"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/24/a2/97d6867da049747d3cd39ddddbe31d421eec42a2f4edadd2e20d5a84b1da/opencv_python-5.1.0.95.tar.gz", hash = "sha256:3d4a901a458e9503c92610f237850cfc970c66b3f1cc94f45f2942715280ebab", size = 83412736, upload-time = "2026-11-17T18:18:58.78Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/54/9e/cf62919a706d3288f1a5d9158d5614f1c44e0c3ee978cc769f942a22a232/opencv_python-5.1.0.95-cp37-abi3-macosx_15_0_arm64.whl", hash = "sha256:0b62fb3c71086ea96369e0f47e3b11949345b2f301b88dff97c92c5118176d7b", size = 25824349, upload-time = "2026-11-17T17:40:16.287Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/25/018c8ad2f404bd235d03d822b033a1e59464054bd57d164575fb0939608a/opencv_python-5.1.0.95-cp37-abi3-macosx_15_0_x86_64.whl", hash = "sha256:6438ef9bfbd15b9ff6474115d836932d24fba80f693f6b1b53b8e0a7a4b387a6", size = 47012381, upload-time = "2026-11-17T17:40:20.193Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/35/1b920c87c56c6aa181b0d249ae767e6834e70dfb6d5caaa4e238a44d95e1/opencv_python-5.1.0.95-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:a36fc15cb1ccf31dc2883ff9f13b214340267ff1ff4c51f198ea3d6a4a6cbdbb", size = 49914363, upload-time = "2026-11-17T18:16:25.401Z" },
+    { url = "https://files.pythonhosted.org/packages/69/b5/d55ad2e38fafe028c21639fa750ddcfdee29eaa047c3638e2e71741a6cda/opencv_python-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:63ad2b9e34c8ee4acde30fd93a162bc91f53480273f595667fedb5bb65ce6069", size = 72331896, upload-time = "2026-11-17T18:16:37.174Z" },
+    { url = "https://files.pythonhosted.org/packages/58/1a/97d26c43318bdfbc2dcef3de833c00a95c5c31c5c153c7255faa2b409c3c/opencv_python-5.1.0.95-cp37-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:4764e8da33b82ccacaf1e6601224d3d1570e97fbdb8343834415260bd5afcbd4", size = 55014603, upload-time = "2026-11-17T18:16:49.183Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/a1/c7f78207d0fcc2d655b9a15598d64da14edf0808db2a86df24459d31cc56/opencv_python-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:54e3be8acbda657c51227379a657a706a4e88032ce4a070728a8d6531e7c9ffc", size = 79247133, upload-time = "2026-11-17T18:17:03.743Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/f0/12cf2079221a98b7849645d2401197d35b66de6c3b4da57c9c9f2efe77fb/opencv_python-5.1.0.95-cp37-abi3-win32.whl", hash = "sha256:c752bbfd6f5e343e039dcedcdbc3832b4f75f0c4f7d1c084e446b911ad97f44a", size = 37231052, upload-time = "2026-11-17T14:37:09.52Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/40/e8c3938d34f22e629a7c599482360b1cadebc22b3c5b25bbbdccded52624/opencv_python-5.1.0.95-cp37-abi3-win_amd64.whl", hash = "sha256:ab505983b1c1e21e89b5c43bf59cccc805b8aa7981f4385a17812efa63ceccb9", size = 47965460, upload-time = "2026-11-17T14:37:05.247Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/a2/4f404c12cdd3d3486f65dd69572a5336bea8bab96d6e1e475b40d5374bef/opencv_python-5.1.0.95-cp37-abi3-win_arm64.whl", hash = "sha256:1c6714e81ddae43726cfd438eb8ae025585f35852e71e9e474620c2eafed71be", size = 15819422, upload-time = "2026-11-17T14:37:01.093Z" },
 ]
 
 [[package]]
@@ -413,6 +468,36 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ef/ed/82227370fbc67210d8a09d13121d5e878274fcbbe66e5ddbf0fe0b4a3b18/robotpy-2027.0.0a8-py3-none-any.whl", hash = "sha256:1946c55b6fe746467647c127f7a88bf3e23e8d1635c484d703ed76320b87d50e", size = 2046, upload-time = "2026-11-01T07:08:07.036Z" },
 ]
 
+[package.optional-dependencies]
+apriltag = [
+    { name = "numpy", marker = "platform_machine == 'systemcore'" },
+    { name = "robotpy-apriltag" },
+]
+commands2 = [
+    { name = "robotpy-commands-v2" },
+]
+sim = [
+    { name = "robotpy-halsim-ds-socket", marker = "platform_machine != 'aarch64' and platform_machine != 'armv7l' and platform_machine != 'systemcore'" },
+    { name = "robotpy-halsim-ws", marker = "platform_machine != 'aarch64' and platform_machine != 'armv7l' and platform_machine != 'systemcore'" },
+]
+
+[[package]]
+name = "robotpy-apriltag"
+version = "2027.0.0a8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "robotpy-native-apriltag" },
+    { name = "robotpy-wpimath" },
+    { name = "robotpy-wpiutil" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e4/58/e7d381b99f3a89fa9b762c159393e8e26d6ce42db31356ba1a48241f925b/robotpy_apriltag-2027.0.0a8-cp315-cp315-macosx_13_0_arm64.whl", hash = "sha256:c58eb64c389d220e29fa72733bdf14c6fe4f315845f049fc53bd18e294b98aca", size = 184509, upload-time = "2026-11-01T05:40:16.451Z" },
+    { url = "https://files.pythonhosted.org/packages/44/c2/995ac2e743e42b2dfc877fd4b5e782fd3ae3e3ff66238180f1161623b2bb/robotpy_apriltag-2027.0.0a8-cp315-cp315-macosx_13_0_x86_64.whl", hash = "sha256:1797f6dda7a645cd19df34683700c51df33f88a8294241038e5ac1dcf886f47f", size = 188127, upload-time = "2026-11-01T05:40:17.623Z" },
+    { url = "https://files.pythonhosted.org/packages/76/ec/56173198505cdd640410767c63c23a949aa42c5f935e6f9051fdb5231012/robotpy_apriltag-2027.0.0a8-cp315-cp315-manylinux_2_39_aarch64.whl", hash = "sha256:325aff26e119062cf0c87e6e0c9fdcd34da0f144fee8d66941da7043ebb2e273", size = 217175, upload-time = "2026-11-01T05:40:18.873Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/bf/555b23341af05b8534883e1658280390fc09a76a569cf604f18c6eb6ec1b/robotpy_apriltag-2027.0.0a8-cp315-cp315-manylinux_2_39_x86_64.whl", hash = "sha256:b71c3051544c79ce9cb9724b833299bf45f00688c3b4ccb40118a9d7e3807c53", size = 224887, upload-time = "2026-11-01T05:40:20.168Z" },
+    { url = "https://files.pythonhosted.org/packages/35/27/58c25fef1d79e31410920050ad18079569a99ac80eb024410dcd8a2c89a9/robotpy_apriltag-2027.0.0a8-cp315-cp315-win_amd64.whl", hash = "sha256:36887de1437993685fa8f9be7d5206d3777147e0809ade1c19c4977359f48af1", size = 155736, upload-time = "2026-11-01T05:40:21.35Z" },
+]
+
 [[package]]
 name = "robotpy-cli"
 version = "2027.0.1b2"
@@ -420,6 +505,17 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/47/c7/0cf1fcb47cb35523e3274f4d0dc04f696656d66dc7d9fcacade4b60b70d8/robotpy_cli-2027.0.1b2.tar.gz", hash = "sha256:2700eec883a6bb834231f9cb44d9a6468f5f03edb11591ded5d01b27bce85ce9", size = 9107, upload-time = "2026-08-16T02:54:34.815Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/15/47/d371a02f11ba0830c42eb6d87720873410a27c26a90b8089d09ee7329916/robotpy_cli-2027.0.1b2-py3-none-any.whl", hash = "sha256:84b76655702ea1b54e4d1b0eebef3792f1606c67e5b98bf7db0ce02af210eb31", size = 9126, upload-time = "2026-08-16T02:54:33.628Z" },
+]
+
+[[package]]
+name = "robotpy-commands-v2"
+version = "2027.0.0a8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "wpilib" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d9/7a/5919917b8ade11e700b9c43e8c9618904dc233dff8551789c1881ff630fa/robotpy_commands_v2-2027.0.0a8-py3-none-any.whl", hash = "sha256:c0d188f8ce0a83946582967c151355b4b480c3649e1cdc04a5696999bc52ef0f", size = 73224, upload-time = "2026-11-01T05:40:22.592Z" },
 ]
 
 [[package]]
@@ -474,6 +570,21 @@ wheels = [
 ]
 
 [[package]]
+name = "robotpy-halsim-ds-socket"
+version = "2027.0.0a8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "robotpy-native-wpihal" },
+    { name = "robotpy-native-wpinet" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5a/0b/4c22f50c004d66cad78604aed67ba6c85a88760c19c696283d1202e2315a/robotpy_halsim_ds_socket-2027.0.0a8-py3-none-macosx_13_0_universal2.whl", hash = "sha256:8af47564d079a9eb1442e5e159e63ed6574e9d2f0fd0e139937e63d91e794d78", size = 124114, upload-time = "2026-11-01T05:42:46.678Z" },
+    { url = "https://files.pythonhosted.org/packages/98/2a/dd5307ea7e49117659ab449b3f4765eff19be69fec8ff99194b3323c9eb5/robotpy_halsim_ds_socket-2027.0.0a8-py3-none-manylinux_2_39_aarch64.whl", hash = "sha256:4cd7aba1808f5b86a15978ce79ae401abd3a22b1431b8d3d85301d5e6c1d0be9", size = 58575, upload-time = "2026-11-01T05:42:48.131Z" },
+    { url = "https://files.pythonhosted.org/packages/46/ed/2e9174149257ed577890fc3cd7985285b1fd36e964d928f6a8d0df392c30/robotpy_halsim_ds_socket-2027.0.0a8-py3-none-manylinux_2_39_x86_64.whl", hash = "sha256:5940c8704b63a63d85301c3d6b91cb57fdb3149b616422270a6d49649db0e5ea", size = 65391, upload-time = "2026-11-01T05:42:49.359Z" },
+    { url = "https://files.pythonhosted.org/packages/37/d9/00e934253ec412c2eb824d8ed023914db9a0b2fedaacd8ca1308c48bada3/robotpy_halsim_ds_socket-2027.0.0a8-py3-none-win_amd64.whl", hash = "sha256:2660eadc2aa4f090e8ba2c8f035fd25c23d70f765645b4f4c1165bdaa59a42f1", size = 120141, upload-time = "2026-11-01T05:42:50.735Z" },
+]
+
+[[package]]
 name = "robotpy-halsim-gui"
 version = "2027.0.0a8"
 source = { registry = "https://pypi.org/simple" }
@@ -493,6 +604,21 @@ wheels = [
 ]
 
 [[package]]
+name = "robotpy-halsim-ws"
+version = "2027.0.0a8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "robotpy-native-wpihal" },
+    { name = "robotpy-native-wpinet" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/db/69/3e98fe8bcac67dee4d61beb1e7a6121f673ef79912f58f83a617a1ed63fd/robotpy_halsim_ws-2027.0.0a8-py3-none-macosx_13_0_universal2.whl", hash = "sha256:1d637d6072409cbc00a9b2746eb7b2b6c3e32d9a88e9eb053a905746b259f006", size = 593718, upload-time = "2026-11-01T05:42:52.349Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/11/4a2189f5fb82f8f6485d00b4cb32c42be8771a2e501a7162e598f145ff26/robotpy_halsim_ws-2027.0.0a8-py3-none-manylinux_2_39_aarch64.whl", hash = "sha256:fec4171330cba63b0df948ecffa74662def79352971ec290445375ad95b3a782", size = 278077, upload-time = "2026-11-01T05:42:54.124Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/18/12816af31a3cccad64ea9451c957f4e7cf1ea5281b3aedd334ecedc69d21/robotpy_halsim_ws-2027.0.0a8-py3-none-manylinux_2_39_x86_64.whl", hash = "sha256:c55e76365ba4854df8165e6dfce433764ef25fcffd6c78dde604c73fcbf1879b", size = 302613, upload-time = "2026-11-01T05:42:55.639Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/3e/cc237ec4fb89f775bbaa12cdc144da393f2f6758a8ce925cfd4921fc3acd/robotpy_halsim_ws-2027.0.0a8-py3-none-win_amd64.whl", hash = "sha256:04bbf7a8b2d4dca415061778037d13aa3c6ee4c1af78cee992b98e1ff400f25c", size = 341996, upload-time = "2026-11-01T05:42:57.148Z" },
+]
+
+[[package]]
 name = "robotpy-installer"
 version = "2027.0.0a12"
 source = { registry = "https://pypi.org/simple" }
@@ -509,6 +635,21 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/3b/04/cdf8e24c70f2a1be2c6b0e22e59f40876a3ed5fc89c647fbbf214586b14c/robotpy_installer-2027.0.0a12.tar.gz", hash = "sha256:53b199a54ced27868862f848651f10237b995c385270d27a46e94d4723d35860", size = 46733, upload-time = "2026-11-23T06:21:45.793Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/26/84/68fded629316402a8d33cf7a387458376eabd6e36fea95874830df40da74/robotpy_installer-2027.0.0a12-py3-none-any.whl", hash = "sha256:8c1221fd93f91166f950ae9eb90477a1aa264e4c676876cfa1e149883560030a", size = 60716, upload-time = "2026-11-23T06:21:44.346Z" },
+]
+
+[[package]]
+name = "robotpy-native-apriltag"
+version = "2027.0.0a8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "robotpy-native-wpimath" },
+    { name = "robotpy-native-wpiutil" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8d/ef/a65c4799e6c1ee7ca899e9cfa3a17d25036bded3de8ebd0984c728a00da0/robotpy_native_apriltag-2027.0.0a8-py3-none-macosx_13_0_universal2.whl", hash = "sha256:620fda1022bd284a241a3a1d4478571eec9ed66938463b4fa9e9ead0458cc0a0", size = 483702, upload-time = "2026-11-01T05:42:59.008Z" },
+    { url = "https://files.pythonhosted.org/packages/83/5c/3f059510158351f38d454369a505b07c965a80d16a09d56732a58c71b0a4/robotpy_native_apriltag-2027.0.0a8-py3-none-manylinux_2_38_aarch64.whl", hash = "sha256:756f2d334e7bd6153451f3c6826aae0572cdeb19abc7dd0f386bf92b5478303b", size = 255451, upload-time = "2026-11-01T05:43:00.66Z" },
+    { url = "https://files.pythonhosted.org/packages/65/ff/b64a4bc5952accccc3c53e4ac4eeaa557f5ba1c8e40b2ba661fdaaa3f804/robotpy_native_apriltag-2027.0.0a8-py3-none-manylinux_2_38_x86_64.whl", hash = "sha256:c72780187ac852a6de55d6f548ea1387ee84ea513bc194f83b3770bf3dda1d96", size = 263251, upload-time = "2026-11-01T05:43:01.999Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/54/447d6ab17bb9c2088e0321aea387acda128cd490e7161be474a659beb1fc/robotpy_native_apriltag-2027.0.0a8-py3-none-win_amd64.whl", hash = "sha256:e112694eca429bf30679d8f576d59b0e717947fe6de467949aa5545026c9f137", size = 267924, upload-time = "2026-11-01T05:43:03.364Z" },
 ]
 
 [[package]]
