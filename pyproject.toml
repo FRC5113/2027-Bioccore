@@ -23,7 +23,6 @@ requires = [
     "opencv-python;platform_machine!='roborio'",
 ]
 
-
 [project]
 name = "2027-bioccore"
 version = "0.1.0"

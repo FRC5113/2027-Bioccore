@@ -1,6 +1,11 @@
-from photonlibpy.simulation import PhotonCameraSim, SimCameraProperties, VisionSystemSim
 from robotpy_fields import Field
 from wpimath import Pose2d, Rotation2d
+
+from photonlibpy.simulation import (
+    PhotonCameraSim,
+    SimCameraProperties,
+    VisionSystemSim,
+)
 
 from ..vision.visionutil import LemonCamera
 
@@ -15,7 +20,7 @@ class LemonVisionSim:
         self.vision_sim = VisionSystemSim("vision_sim")
         self.vision_sim.addAprilTags(field_layout)
 
-    def add_camera(self, camera_sim: "LemonCameraSim") -> None:
+    def add_camera(self, camera_sim: LemonCameraSim) -> None:
         self.vision_sim.addCamera(camera_sim, camera_sim.camera.camera_to_bot)
 
     def update(self, pose: Pose2d) -> None:

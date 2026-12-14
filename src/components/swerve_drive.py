@@ -77,17 +77,14 @@ class SwerveDrive:  # (Sendable):
 
         self._register_alerts()
 
-        self.field_obj = self.field.get_object("fused_pose")
         self._initialise_pose()
 
     def on_enable(self) -> None:
         self.state = self.phoenix_swerve.get_state_copy()
-        self.field_obj.set_pose(self.state.pose)
+        self.field.set_robot_pose(self.state.pose)
 
     def _initialise_pose(self) -> None:
-        BLUE_TEST_POSE = Pose2d(2.45, 5.50, 0)
-        RED_TEST_POSE = Pose2d(14.09, 5.50, 0)
-        self.set_pose(BLUE_TEST_POSE)
+        self.set_pose(Pose2d())
         self.phoenix_swerve.set_operator_forward_direction(
             Rotation2d.from_degrees(180) if self.on_red_alliance else Rotation2d()
         )
@@ -188,7 +185,6 @@ class SwerveDrive:  # (Sendable):
         """
         self.phoenix_swerve.reset_pose(pose)
         self.field.set_robot_pose(pose)
-        self.field_obj.set_pose(pose)
 
     def reset_yaw(self) -> None:
         """Sets pose to current pose but with a heading of forwards"""
@@ -217,7 +213,6 @@ class SwerveDrive:  # (Sendable):
         self.phoenix_swerve.set_control(self.pending_request)
 
         self.state = self.phoenix_swerve.get_state_copy()
-        self.field_obj.set_pose(self.state.pose)
 
         self.device_alerts.report()
 
