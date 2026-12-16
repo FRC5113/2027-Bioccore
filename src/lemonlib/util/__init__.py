@@ -1,3 +1,5 @@
+from wpimath import Rotation3d, Transform3d
+
 from .alert import Alert, AlertManager, AlertType
 from .elastic import (
     Notification,
@@ -153,3 +155,10 @@ def SnapY(x, y) -> float:
     if abs(y) > abs(x):
         return y
     return 0.0
+
+
+def rotate_transform3d(transform: Transform3d, rotation: Rotation3d):
+    return Transform3d(
+        translation=transform.translation().rotate_by(rotation),
+        rotation=transform.rotation().rotate_by(rotation),
+    )
