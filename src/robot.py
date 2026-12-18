@@ -90,12 +90,6 @@ class MyRobot(MagicRobot):
         self.back_left_cam_pose = rotate_transform3d(
             self.front_left_cam_pose, Rotation3d(0.0, 0.0, math.pi / 2.0)
         )
-        print(
-            self.front_left_cam_pose,
-            self.front_right_cam_pose,
-            self.back_right_cam_pose,
-            self.back_left_cam_pose,
-        )
 
         """
         MISCELLANEOUS
@@ -186,16 +180,16 @@ class MyRobot(MagicRobot):
     def disabled_periodic(self):
         self.swerve_drive.update_alliance()
 
-    @feedback
-    def display_auto_state(self):
-        """
-        Displays the current state in the auto routine
-        """
-        selected_auto = self._automodes.chooser.get_selected()
-        if isinstance(selected_auto, AutonomousStateMachine):
-            return (
-                selected_auto.current_state
-                if selected_auto.current_state != ""
-                else "No State Running"
-            )
-        return "No Auto Selected"
+    # @feedback
+    # def display_auto_state(self):
+    #     """
+    #     Displays the current state in the auto routine
+    #     """
+    #     selected_auto = self._automodes.chooser.get_selected()
+    #     if isinstance(selected_auto, AutonomousStateMachine):
+    #         return (
+    #             selected_auto.current_state
+    #             if selected_auto.current_state != ""
+    #             else "No State Running"
+    #         )
+    #     return "No Auto Selected"
