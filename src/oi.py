@@ -25,6 +25,7 @@ class OI_Base:
     def reset_gyro(self) -> bool:
         return False
 
+
 class DoubleOI(OI_Base):
     """
     OI for two drivers, one for driving and one for operating the mechanisms.

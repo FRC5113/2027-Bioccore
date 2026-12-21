@@ -3,7 +3,7 @@ import math
 import phoenix6
 import phoenix6.units
 import telemetry
-from magicbot import AutonomousStateMachine, MagicRobot, feedback
+from magicbot import MagicRobot
 from phoenix6 import swerve
 from robotpy_fields import FieldId, get_field
 from wpilib import DriverStationBackend, Field2d, Gamepad, Timer
@@ -11,6 +11,7 @@ from wpimath import Rotation3d, Transform3d
 
 import oi
 from components.swerve_drive import SwerveDrive
+from components.vision import Vision
 from generated.tuner_constants import TunerConstants
 from lemonlib.smart import SmartPreference, SmartProfile
 from lemonlib.util import curve, rotate_transform3d
@@ -18,6 +19,8 @@ from lemonlib.vision import CameraType, LemonCamera
 
 
 class MyRobot(MagicRobot):
+    vision: Vision
+
     swerve_drive: SwerveDrive
 
     # Greatest speed that chassis should move (not greatest possible speed)
@@ -71,6 +74,8 @@ class MyRobot(MagicRobot):
         """
         VISION
         """
+        self.field_layout = get_field(FieldId.FRC_2026_REBUILT_WELDED)
+
         self.front_left_cam_pose = Transform3d(
             x=0.341,
             y=0.341,
@@ -81,6 +86,8 @@ class MyRobot(MagicRobot):
                 yaw=1.0 / 4.0 * math.pi,
             ),
         )
+
+        # We can just rotate the poses as the cameras are on the 4 swerve modules in a square
         self.front_right_cam_pose = rotate_transform3d(
             self.front_left_cam_pose, Rotation3d(0.0, 0.0, -math.pi / 2.0)
         )
@@ -89,6 +96,31 @@ class MyRobot(MagicRobot):
         )
         self.back_left_cam_pose = rotate_transform3d(
             self.front_left_cam_pose, Rotation3d(0.0, 0.0, math.pi / 2.0)
+        )
+
+        self.front_left_camera = LemonCamera(
+            "Front Left",
+            self.front_left_cam_pose,
+            self.field_layout,
+            CameraType.PHOTONVISION,
+        )
+        self.front_right_camera = LemonCamera(
+            "Front Right",
+            self.front_right_cam_pose,
+            self.field_layout,
+            CameraType.PHOTONVISION,
+        )
+        self.back_left_camera = LemonCamera(
+            "Back Left",
+            self.back_left_cam_pose,
+            self.field_layout,
+            CameraType.PHOTONVISION,
+        )
+        self.back_right_camera = LemonCamera(
+            "Back Right",
+            self.back_right_cam_pose,
+            self.field_layout,
+            CameraType.PHOTONVISION,
         )
 
         """
@@ -103,12 +135,7 @@ class MyRobot(MagicRobot):
             max_mag=1.0,  # This just makes a cubic curve for drive the bot with joysticks with deadband
         )
 
-        self.field_layout = get_field(FieldId.FRC_2026_REBUILT_WELDED)
         self.field = Field2d()
-
-        self.cam = LemonCamera(
-            "test", Transform3d(), self.field_layout, CameraType.PHOTONVISION
-        )
 
     """
     MODE INITIALIZATION
@@ -178,18 +205,6 @@ class MyRobot(MagicRobot):
                 self.swerve_drive.reset_yaw()  # Resets heading
 
     def disabled_periodic(self):
+        # we want to update the alliance while we are disabled so when the fms sends
+        # the correct alliance we get it and update it to be used
         self.swerve_drive.update_alliance()
-
-    # @feedback
-    # def display_auto_state(self):
-    #     """
-    #     Displays the current state in the auto routine
-    #     """
-    #     selected_auto = self._automodes.chooser.get_selected()
-    #     if isinstance(selected_auto, AutonomousStateMachine):
-    #         return (
-    #             selected_auto.current_state
-    #             if selected_auto.current_state != ""
-    #             else "No State Running"
-    #         )
-    #     return "No Auto Selected"

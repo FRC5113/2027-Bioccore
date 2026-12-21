@@ -32,7 +32,6 @@ from .. import targeting
 from ..packet import Packet
 
 
-
 class TargetCornerSerde:
     # Message definition md5sum. See photon_packet.adoc for details
     MESSAGE_VERSION = "16f6ac0dedc8eaccb951f4895d9e18b6"
