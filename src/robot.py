@@ -199,6 +199,10 @@ class MyRobot(MagicRobot):
                 .with_rotational_rate(
                     self.sammi_curve(self.oi.drive_rotation()) * self.top_omega * mult
                 )
+                .with_steer_request_type(
+                    swerve.SwerveModule.SteerRequestType.MOTION_MAGIC_EXPO
+                )
+                .with_drive_request_type(swerve.SwerveModule.DriveRequestType.VELOCITY)
             )
 
             if self.oi.reset_gyro():
