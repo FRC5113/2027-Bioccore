@@ -32,7 +32,6 @@ from .. import targeting
 from ..packet import Packet
 
 
-
 class PnpResultSerde:
     # Message definition md5sum. See photon_packet.adoc for details
     MESSAGE_VERSION = "ae4d655c0a3104d88df4f5db144c1e86"

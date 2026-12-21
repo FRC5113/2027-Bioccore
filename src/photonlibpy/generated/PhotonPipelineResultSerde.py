@@ -32,7 +32,6 @@ from .. import targeting
 from ..packet import Packet
 
 
-
 class PhotonPipelineResultSerde:
     # Message definition md5sum. See photon_packet.adoc for details
     MESSAGE_VERSION = "fd353b11f3a818e9c5b457c7dc5a8f5c"
@@ -43,13 +42,17 @@ class PhotonPipelineResultSerde:
         ret = Packet()
 
         # metadata is of non-intrinsic type PhotonPipelineMetadata
-        ret.encodeBytes(targeting.PhotonPipelineMetadata.photonStruct.pack(value.metadata).getData())
+        ret.encodeBytes(
+            targeting.PhotonPipelineMetadata.photonStruct.pack(value.metadata).getData()
+        )
 
         # targets is a custom VLA!
         ret.encodeList(value.targets, targeting.PhotonTrackedTarget.photonStruct)
 
         # multitagResult is optional! it better not be a VLA too
-        ret.encodeOptional(value.multitagResult, targeting.MultiTargetPNPResult.photonStruct)
+        ret.encodeOptional(
+            value.multitagResult, targeting.MultiTargetPNPResult.photonStruct
+        )
         return ret
 
     @staticmethod
@@ -63,7 +66,9 @@ class PhotonPipelineResultSerde:
         ret.targets = packet.decodeList(targeting.PhotonTrackedTarget.photonStruct)
 
         # multitagResult is optional! it better not be a VLA too
-        ret.multitagResult = packet.decodeOptional(targeting.MultiTargetPNPResult.photonStruct)
+        ret.multitagResult = packet.decodeOptional(
+            targeting.MultiTargetPNPResult.photonStruct
+        )
 
         return ret
 

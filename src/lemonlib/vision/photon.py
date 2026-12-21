@@ -75,10 +75,12 @@ class photonname(VisionBase):
             )
             avg_dist = total_dist / tag_count
 
-            # if VisionUtils.reject_measurement(
-            #     pose, ts, self._last_timestamp, robot_pose
-            # ):
-            #     continue
+            if (robot_pose is not None) and (
+                VisionUtils.reject_measurement(
+                    pose, ts, self._last_timestamp, robot_pose
+                )
+            ):
+                continue
 
             self._last_timestamp = ts
 

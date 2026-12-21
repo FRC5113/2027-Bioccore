@@ -32,7 +32,6 @@ from .. import targeting
 from ..packet import Packet
 
 
-
 class MultiTargetPNPResultSerde:
     # Message definition md5sum. See photon_packet.adoc for details
     MESSAGE_VERSION = "541096947e9f3ca2d3f425ff7b04aa7b"
@@ -43,7 +42,9 @@ class MultiTargetPNPResultSerde:
         ret = Packet()
 
         # estimatedPose is of non-intrinsic type PnpResult
-        ret.encodeBytes(targeting.PnpResult.photonStruct.pack(value.estimatedPose).getData())
+        ret.encodeBytes(
+            targeting.PnpResult.photonStruct.pack(value.estimatedPose).getData()
+        )
 
         # fiducialIDsUsed is a custom VLA!
         ret.encodeListShimmed(value.fiducialIDsUsed, ret.encode16)

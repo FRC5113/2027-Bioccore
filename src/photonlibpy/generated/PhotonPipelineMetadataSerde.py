@@ -32,7 +32,6 @@ from .. import targeting
 from ..packet import Packet
 
 
-
 class PhotonPipelineMetadataSerde:
     # Message definition md5sum. See photon_packet.adoc for details
     MESSAGE_VERSION = "5231116d7f87ff560e6aa5263d0eee02"

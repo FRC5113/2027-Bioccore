@@ -74,8 +74,7 @@ class TunerConstants:
             configs.CurrentLimitsConfigs()
             # Default supply current limit is 70 A, but it can be lowered to avoid brownouts.
             # Supply current limits can be larger than the breaker current rating.
-            .with_supply_current_limit(70.0)
-            .with_supply_current_limit_enable(True)
+            .with_supply_current_limit(70.0).with_supply_current_limit_enable(True)
         )
         .with_closed_loop_ramps(
             configs.ClosedLoopRampsConfigs().with_voltage_closed_loop_ramp_period(0.3)
@@ -85,8 +84,7 @@ class TunerConstants:
         configs.CurrentLimitsConfigs()
         # Swerve azimuth does not require much torque output, so we can set a relatively low
         # stator current limit to help avoid brownouts without impacting performance.
-        .with_stator_current_limit(60.0)
-        .with_stator_current_limit_enable(True)
+        .with_stator_current_limit(60.0).with_stator_current_limit_enable(True)
     )
     _encoder_initial_configs = configs.CANcoderConfiguration()
     # Configs for the Pigeon 2; leave this None to skip applying Pigeon 2 configs
