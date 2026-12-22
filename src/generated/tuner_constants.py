@@ -1,4 +1,6 @@
-from phoenix6 import CANBus, configs, signals, swerve, units
+from typing import overload
+
+from phoenix6 import CANBus, configs, hardware, signals, swerve, units
 from wpimath.units import inches_to_meters
 
 
@@ -14,20 +16,12 @@ class TunerConstants:
     # output type specified by SwerveModuleConstants.SteerMotorClosedLoopOutput
     _steer_gains = (
         configs.Slot0Configs()
-        # voltage
-        .with_k_p(90)
-        .with_k_i(0.0)
-        .with_k_d(1)
-        .with_k_s(0.12)
-        .with_k_v(2.582)
-        .with_k_a(0.0)
-        #  torque foc
-        # .with_k_p(1000.0)
-        # .with_k_i(0.0)
-        # .with_k_d(30)
-        # .with_k_s(2.6)
-        # .with_k_v(0.0)
-        # .with_k_a(0.0)
+        .with_k_p(120)
+        .with_k_i(0)
+        .with_k_d(4)
+        .with_k_s(0.16)
+        .with_k_v(2.60)
+        .with_k_a(0)
         .with_static_feedforward_sign(
             signals.StaticFeedforwardSignValue.USE_CLOSED_LOOP_SIGN
         )
@@ -37,13 +31,10 @@ class TunerConstants:
     _drive_gains = (
         configs.Slot0Configs()
         .with_k_p(0.0)
-        .with_k_i(0.0)
-        .with_k_d(0.0)
-        # .with_k_s(0.0)
-        # .with_k_v(0.0)
-        .with_k_s(0.12)
-        .with_k_v(0.12159)
-        .with_k_a(0.0)
+        .with_k_i(0)
+        .with_k_d(0)
+        .with_k_s(0)
+        .with_k_v(0.0)
     )
 
     # The closed-loop output type to use for the steer motors;
@@ -55,7 +46,7 @@ class TunerConstants:
 
     # The type of motor used for the drive motor
     _drive_motor_type = swerve.DriveMotorArrangement.TALON_FX_INTEGRATED
-    # The type of motor used for the drive motor
+    # The type of motor used for the steer motor
     _steer_motor_type = swerve.SteerMotorArrangement.TALON_FX_INTEGRATED
 
     # The remote sensor feedback type to use for the steer motors;
@@ -88,19 +79,14 @@ class TunerConstants:
     )
     _encoder_initial_configs = configs.CANcoderConfiguration()
     # Configs for the Pigeon 2; leave this None to skip applying Pigeon 2 configs
-    _pigeon_configs = configs.Pigeon2Configuration().with_mount_pose(
-        configs.MountPoseConfigs()
-        .with_mount_pose_pitch(-0.7855049967765808)
-        .with_mount_pose_roll(-0.9881334900856018)
-        .with_mount_pose_yaw(-0.20631515979766846)
-    )
+    _pigeon_configs: configs.Pigeon2Configuration | None = None
 
     # CAN bus that the devices are located on;
     # All swerve devices must share the same CAN bus
     canbus = CANBus("can_s5")
-    # canbus = CANBus.roborio()
 
-    # Theoretical free speed (m/s) at 12 V applied output;
+    # Measured robot speed (m/s) at 12 V applied output;
+    # This is NOT the desired max robot speed - see _max_speed in RobotContainer instead;
     # This needs to be tuned to your individual robot
     speed_at_12_volts: units.meters_per_second = 4.58
 
@@ -119,10 +105,10 @@ class TunerConstants:
 
     # These are only used for simulation
     _steer_inertia: units.kilogram_square_meter = 0.01
-    _drive_inertia: units.kilogram_square_meter = 0.01
+    _drive_inertia: units.kilogram_square_meter = 0.035
     # Simulated voltage necessary to overcome friction
-    _steer_friction_voltage: units.volt = 0.0
-    _drive_friction_voltage: units.volt = 0.0
+    _steer_friction_voltage: units.volt = 0.2
+    _drive_friction_voltage: units.volt = 0.2
 
     drivetrain_constants = (
         swerve.SwerveDrivetrainConstants()
@@ -131,12 +117,12 @@ class TunerConstants:
         .with_pigeon2_configs(_pigeon_configs)
     )
 
-    _constants_creator: swerve.SwerveModuleConstantsFactory[
-        configs.TalonFXConfiguration,
-        configs.TalonFXConfiguration,
-        configs.CANcoderConfiguration,
-    ] = (
-        swerve.SwerveModuleConstantsFactory()
+    _constants_creator = (
+        swerve.SwerveModuleConstantsFactory[
+            configs.TalonFXConfiguration,
+            configs.TalonFXConfiguration,
+            configs.CANcoderConfiguration,
+        ]()
         .with_drive_motor_gear_ratio(_drive_gear_ratio)
         .with_steer_motor_gear_ratio(_steer_gear_ratio)
         .with_coupling_gear_ratio(_couple_ratio)
@@ -160,10 +146,10 @@ class TunerConstants:
     )
 
     # Front Left
-    _front_left_drive_motor_id = 41
-    _front_left_steer_motor_id = 42
-    _front_left_encoder_id = 43
-    _front_left_encoder_offset: units.rotation = -0.333984375
+    _front_left_drive_motor_id = 31
+    _front_left_steer_motor_id = 32
+    _front_left_encoder_id = 33
+    _front_left_encoder_offset: units.rotation = 0.47216796875
     _front_left_steer_motor_inverted = True
     _front_left_encoder_inverted = False
 
@@ -171,10 +157,10 @@ class TunerConstants:
     _front_left_y_pos: units.meter = inches_to_meters(11)
 
     # Front Right
-    _front_right_drive_motor_id = 11
-    _front_right_steer_motor_id = 12
-    _front_right_encoder_id = 13
-    _front_right_encoder_offset: units.rotation = -0.2451171875
+    _front_right_drive_motor_id = 21
+    _front_right_steer_motor_id = 22
+    _front_right_encoder_id = 23
+    _front_right_encoder_offset: units.rotation = -0.28125
     _front_right_steer_motor_inverted = True
     _front_right_encoder_inverted = False
 
@@ -182,10 +168,10 @@ class TunerConstants:
     _front_right_y_pos: units.meter = inches_to_meters(-11)
 
     # Back Left
-    _back_left_drive_motor_id = 31
-    _back_left_steer_motor_id = 32
-    _back_left_encoder_id = 33
-    _back_left_encoder_offset: units.rotation = 0.326904296875
+    _back_left_drive_motor_id = 41
+    _back_left_steer_motor_id = 42
+    _back_left_encoder_id = 43
+    _back_left_encoder_offset: units.rotation = -0.41796875
     _back_left_steer_motor_inverted = True
     _back_left_encoder_inverted = False
 
@@ -193,10 +179,10 @@ class TunerConstants:
     _back_left_y_pos: units.meter = inches_to_meters(11)
 
     # Back Right
-    _back_right_drive_motor_id = 21
-    _back_right_steer_motor_id = 22
-    _back_right_encoder_id = 23
-    _back_right_encoder_offset: units.rotation = -0.350341796875
+    _back_right_drive_motor_id = 11
+    _back_right_steer_motor_id = 12
+    _back_right_encoder_id = 13
+    _back_right_encoder_offset: units.rotation = -0.109619140625
     _back_right_steer_motor_inverted = True
     _back_right_encoder_inverted = False
 
