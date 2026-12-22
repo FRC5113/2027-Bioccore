@@ -1,3 +1,5 @@
+import math
+
 import tunables
 from wpilib import Gamepad
 
@@ -24,6 +26,9 @@ class OI_Base:
 
     def reset_gyro(self) -> bool:
         return False
+
+    def get_left_angle(self) -> float | None:
+        return None
 
 
 class DoubleOI(OI_Base):
@@ -53,6 +58,15 @@ class DoubleOI(OI_Base):
     def reset_gyro(self) -> bool:
         return self.driver.get_face_left_button()
 
+    def get_left_angle(self) -> float | None:
+        x = self.driver.get_left_x()
+        y = -self.driver.get_left_y()  # flip to make up positive
+
+        if math.hypot(x, y) < 0.5:
+            return None
+
+        return math.atan2(y, x)
+
 
 class SingleOI(OI_Base):
     """
@@ -73,6 +87,15 @@ class SingleOI(OI_Base):
 
     def reset_gyro(self) -> bool:
         return self.controller.get_start_button()
+
+    def get_left_angle(self) -> float | None:
+        x = self.controller.get_left_x()
+        y = -self.controller.get_left_y()  # flip to make up positive
+
+        if math.hypot(x, y) < 0.5:
+            return None
+
+        return math.atan2(y, x)
 
 
 class Twitch_OI(OI_Base):

@@ -4,15 +4,15 @@ import phoenix6
 import phoenix6.units
 import telemetry
 from magicbot import MagicRobot
-from phoenix6 import swerve
 from robotpy_fields import FieldId, get_field
 from wpilib import DriverStationBackend, Field2d, Gamepad, Timer
-from wpimath import Rotation3d, Transform3d
+from wpimath import Rotation2d, Rotation3d, Transform3d
 
 import oi
 from components.swerve_drive import SwerveDrive
 from components.vision import Vision
 from generated.tuner_constants import TunerConstants
+from lemonlib.ctre import requests
 from lemonlib.smart import SmartPreference, SmartProfile
 from lemonlib.util import curve, rotate_transform3d
 from lemonlib.vision import CameraType, LemonCamera
@@ -150,6 +150,14 @@ class MyRobot(MagicRobot):
         # self.oi = oi.DoubleOI(self.primary, self.secondary)
         self.oi = oi.SingleOI(self.primary)
 
+        self.keaton_mode_request = (
+            requests.ProfiledFieldCentricFacingAngle()
+            .with_heading_profile(self.rotation_profile)
+            .with_feedback_enabled(True)
+        )
+
+        self.requested_angle = self.swerve_drive.get_imu_rotation().radians()
+
     def simulation_init(self):
         """
         Called when starting sim
@@ -188,18 +196,33 @@ class MyRobot(MagicRobot):
             if self.oi.drive_limit_speed50():
                 mult -= 0.5
 
+            # Keaton mode
+            self.requested_angle = self.oi.get_left_angle()
+            if self.requested_angle is None:
+                self.requested_angle = self.swerve_drive.get_imu_rotation().radians()
+
             self.swerve_drive.apply_control(
-                swerve.requests.FieldCentric()
-                .with_velocity_x(
+                self.keaton_mode_request.with_velocity_x(
                     self.sammi_curve(self.oi.drive_forward()) * self.top_speed * mult
                 )
                 .with_velocity_y(
                     self.sammi_curve(self.oi.drive_strafe()) * self.top_speed * mult,
                 )
-                .with_rotational_rate(
-                    self.sammi_curve(self.oi.drive_rotation()) * self.top_omega * mult
-                )
+                .with_target_direction(Rotation2d(self.requested_angle))
             )
+
+            # self.swerve_drive.apply_control(
+            #     swerve.requests.FieldCentric()
+            #     .with_velocity_x(
+            #         self.sammi_curve(self.oi.drive_forward()) * self.top_speed * mult
+            #     )
+            #     .with_velocity_y(
+            #         self.sammi_curve(self.oi.drive_strafe()) * self.top_speed * mult,
+            #     )
+            #     .with_rotational_rate(
+            #         self.sammi_curve(self.oi.drive_rotation()) * self.top_omega * mult
+            #     )
+            # )
 
             if self.oi.reset_gyro():
                 self.swerve_drive.reset_yaw()  # Resets heading
