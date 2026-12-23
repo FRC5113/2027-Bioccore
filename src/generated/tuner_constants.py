@@ -1,6 +1,4 @@
-from typing import overload
-
-from phoenix6 import CANBus, configs, hardware, signals, swerve, units
+from phoenix6 import CANBus, configs, signals, swerve, units
 from wpimath.units import inches_to_meters
 
 
@@ -16,24 +14,29 @@ class TunerConstants:
     # output type specified by SwerveModuleConstants.SteerMotorClosedLoopOutput
     _steer_gains = (
         configs.Slot0Configs()
-        .with_k_p(120)
-        .with_k_i(0)
-        .with_k_d(4)
-        .with_k_s(0.16)
-        .with_k_v(2.60)
-        .with_k_a(0)
+        # TODO: Check cause this is sysid num and its not great at feedback
+        .with_k_p(64.8)
+        .with_k_i(0.0)
+        # TODO: Check cause this is sysid num and its not great at feedback
+        .with_k_d(3.8)
+        .with_k_s(0.255)
+        .with_k_v(2.554)
+        .with_k_a(0.0279)
         .with_static_feedforward_sign(
             signals.StaticFeedforwardSignValue.USE_CLOSED_LOOP_SIGN
         )
+        # Note that motion magic expo kV & kA are set automaticlly in the swerve api:
+        # motion magic expo kA = 1.2 / steer_motor_gear_ratio
+        # motion magic expo kV = 0.12 * steer_motor_gear_ratio
     )
     # When using closed-loop control, the drive motor uses the control
     # output type specified by SwerveModuleConstants.DriveMotorClosedLoopOutput
     _drive_gains = (
         configs.Slot0Configs()
         .with_k_p(0.0)
-        .with_k_i(0)
-        .with_k_d(0)
-        .with_k_s(0)
+        .with_k_i(0.0)
+        .with_k_d(0.0)
+        .with_k_s(0.0)
         .with_k_v(0.0)
     )
 

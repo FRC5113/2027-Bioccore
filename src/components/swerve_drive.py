@@ -325,7 +325,7 @@ class SysIdSwerveSteer(MagicSysIdRoutine):
             ),
             SysIdRoutine.Mechanism(
                 lambda volts: self.swerve_drive.apply_control(
-                    swerve.requests.SysIdSwerveRotation().with_rotational_rate(volts)
+                    swerve.requests.SysIdSwerveSteerGains().with_volts(volts)
                 ),
                 lambda log: None,
                 Subsystem(),

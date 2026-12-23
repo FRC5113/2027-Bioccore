@@ -217,6 +217,9 @@ class MyRobot(MagicRobot):
                 .with_rotational_rate(
                     self.sammi_curve(self.oi.drive_rotation()) * self.top_omega * mult
                 )
+                .with_steer_request_type(
+                    swerve.SwerveModule.SteerRequestType.MOTION_MAGIC_EXPO
+                )
             )
 
             if self.oi.reset_gyro():
@@ -234,17 +237,12 @@ class MyRobot(MagicRobot):
         """
         if self.primary.get_face_up_button():
             self.swerve_sysid.quasistatic_forward()
-        elif self.primary.get_face_left_button():
+        elif self.primary.get_face_down_button():
             self.swerve_sysid.quasistatic_reverse()
         elif self.primary.get_face_right_button():
             self.swerve_sysid.dynamic_forward()
-        elif self.primary.get_face_down_button():
+        elif self.primary.get_face_left_button():
             self.swerve_sysid.dynamic_reverse()
-
-    # Y = quasistatic forward
-    # A = quasistatic reverse
-    # B = dynamic forward
-    # X = dynamic reverse
 
     def disabled_periodic(self):
         # we want to update the alliance while we are disabled so when the fms sends
