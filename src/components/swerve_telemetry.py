@@ -15,7 +15,7 @@ from wpiutil import Color, Color8Bit
 
 
 class Telemetry:
-    def __init__(self, max_speed: units.meters_per_second):
+    def __init__(self, max_speed: units.meters_per_second, signal_logger: SignalLogger):
         """
         Construct a telemetry object with the specified max speed of the robot.
 
@@ -23,6 +23,7 @@ class Telemetry:
         :type max_speed: units.meters_per_second
         """
         self._max_speed = max_speed
+        self.signal_logger = signal_logger
 
         # What to publish over networktables for telemetry
         self._inst = NetworkTableInstance.get_default()
@@ -108,23 +109,23 @@ class Telemetry:
         self._drive_odometry_frequency.set(1.0 / state.odometry_period)
 
         # Also write to log file
-        SignalLogger.write_struct("DriveState/Pose", Pose2d, state.pose)
-        SignalLogger.write_struct(
+        self.signal_logger.write_struct("DriveState/Pose", Pose2d, state.pose)
+        self.signal_logger.write_struct(
             "DriveState/Velocity", ChassisVelocities, state.velocity
         )
-        SignalLogger.write_struct_array(
+        self.signal_logger.write_struct_array(
             "DriveState/ModulePositions", SwerveModulePosition, state.module_positions
         )
-        SignalLogger.write_struct_array(
+        self.signal_logger.write_struct_array(
             "DriveState/ModuleVelocities", SwerveModuleVelocity, state.module_velocities
         )
-        SignalLogger.write_struct_array(
+        self.signal_logger.write_struct_array(
             "DriveState/ModuleTargets", SwerveModuleVelocity, state.module_targets
         )
-        SignalLogger.write_double(
+        self.signal_logger.write_double(
             "DriveState/OdometryPeriod", state.odometry_period, "seconds"
         )
-        SignalLogger.write_integer("DriveState/FailedDaqs", state.failed_daqs)
+        self.signal_logger.write_integer("DriveState/FailedDaqs", state.failed_daqs)
 
         # Telemeterize the pose to a Field2d
         self._field_type_pub.set("Field2d")
