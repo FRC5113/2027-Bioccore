@@ -1,15 +1,18 @@
 import math
 
+from commands2 import Subsystem
+from commands2.sysid import SysIdRoutine
 from magicbot import feedback, will_reset_to
-from phoenix6 import AlertableCollection, hardware, swerve, units
+from phoenix6 import AlertableCollection, SignalLogger, hardware, swerve, units
 from phoenix6.swerve import requests
 from wpilib import Field2d, RobotController
+from wpilib.sysid import SysIdRoutineLog
 from wpimath import ChassisVelocities, Pose2d, Rotation2d
 
 from components.swerve_telemetry import Telemetry
 from generated.tuner_constants import TunerConstants
 from lemonlib.smart import SmartProfile
-from lemonlib.util import Alert, AlertType, is_red
+from lemonlib.util import Alert, AlertType, MagicSysIdRoutine, is_red
 
 
 class SwerveDrive:  # (Sendable):
@@ -18,6 +21,7 @@ class SwerveDrive:  # (Sendable):
     """
 
     max_speed: units.meters_per_second
+    signal_logger: SignalLogger
     translation_profile: SmartProfile
     rotation_profile: SmartProfile
 
@@ -37,7 +41,7 @@ class SwerveDrive:  # (Sendable):
     """
 
     def setup(self) -> None:
-        self.telemetry = Telemetry(self.max_speed)
+        self.telemetry = Telemetry(self.max_speed, self.signal_logger)
 
         self.on_red_alliance = is_red()
 
@@ -225,4 +229,106 @@ class SwerveDrive:  # (Sendable):
             self.field.get_robot_pose().transform_by(
                 self.get_velocity().to_twist2d(tm_diff).exp()
             )
+        )
+
+
+class SysIdSwerveRotation(MagicSysIdRoutine):
+    swerve_drive: SwerveDrive
+    signal_logger: SignalLogger
+
+    def setup(self):
+        _rotation_characterization = swerve.requests.SysIdSwerveRotation()
+        self.setup_sysid(
+            SysIdRoutine.Config(
+                # This is in radians per second², but SysId only supports "volts per second"
+                ramp_rate=math.pi / 6,
+                # Use dynamic voltage of 7 V
+                step_voltage=7.0,
+                # Use default timeout (10 s)
+                # Log state with SignalLogger class
+                record_state=lambda state: (
+                    self.signal_logger.write_string(
+                        "SysIdSteer_State", SysIdRoutineLog.state_enum_to_string(state)
+                    )
+                    and None
+                ),
+            ),
+            SysIdRoutine.Mechanism(
+                lambda output: (
+                    (  # noqa: SIM223 (cause its taken from ctre example so i trust it - RR)
+                        # output is actually radians per second, but SysId only supports "volts"
+                        self.swerve_drive.apply_control(
+                            _rotation_characterization.with_rotational_rate(output)
+                        ),
+                        # also log the requested output for SysId
+                        self.signal_logger.write_double("Rotational_Rate", output),
+                    )
+                    and None
+                ),
+                lambda log: None,
+                Subsystem(),
+            ),
+        )
+
+
+class SysIdSwerveTranslation(MagicSysIdRoutine):
+    """SysId routine for characterizing translation. This is used to find PID gains for the drive motors."""
+
+    swerve_drive: SwerveDrive
+
+    signal_logger: SignalLogger
+
+    def setup(self):
+        self.setup_sysid(
+            SysIdRoutine.Config(
+                # Use default ramp rate (1 V/s) and timeout (10 s)
+                # Reduce dynamic voltage to 4 V to prevent brownout
+                step_voltage=4.0,
+                # Log state with SignalLogger class
+                record_state=lambda state: (
+                    self.signal_logger.write_string(
+                        "SysIdTranslation_State",
+                        SysIdRoutineLog.state_enum_to_string(state),
+                    )
+                    and None
+                ),
+            ),
+            SysIdRoutine.Mechanism(
+                lambda volts: self.swerve_drive.apply_control(
+                    swerve.requests.SysIdSwerveTranslation().with_volts(volts)
+                ),
+                lambda log: None,
+                Subsystem(),
+            ),
+        )
+
+
+class SysIdSwerveSteer(MagicSysIdRoutine):
+    swerve_drive: SwerveDrive
+    signal_logger: SignalLogger
+
+    def setup(self):
+        self.setup_sysid(
+            SysIdRoutine.Config(
+                # This is in radians per second², but SysId only supports "volts per second"
+                ramp_rate=math.pi / 6,
+                # Use dynamic voltage of 7 V
+                step_voltage=7.0,
+                # Use default timeout (10 s)
+                # Log state with SignalLogger class
+                record_state=lambda state: (
+                    self.signal_logger.write_string(
+                        "SysIdSteer_State", SysIdRoutineLog.state_enum_to_string(state)
+                    )
+                    and None
+                ),
+            ),
+            SysIdRoutine.Mechanism(
+                lambda volts: self.swerve_drive.apply_control(
+                    swerve.requests.SysIdSwerveRotation().with_rotational_rate(volts)
+                ),
+                lambda log: None,
+                Subsystem(),
+                "Swerve Rotation",
+            ),
         )

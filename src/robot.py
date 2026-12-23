@@ -4,13 +4,13 @@ import phoenix6
 import phoenix6.units
 import telemetry
 from magicbot import MagicRobot
-from phoenix6 import swerve
+from phoenix6 import SignalLogger, swerve
 from robotpy_fields import FieldId, get_field
 from wpilib import DriverStationBackend, Field2d, Gamepad, Timer
 from wpimath import Rotation3d, Transform3d
 
 import oi
-from components.swerve_drive import SwerveDrive
+from components.swerve_drive import SwerveDrive, SysIdSwerveSteer
 from components.vision import Vision
 from generated.tuner_constants import TunerConstants
 from lemonlib.smart import SmartPreference, SmartProfile
@@ -20,6 +20,9 @@ from lemonlib.vision import CameraType, LemonCamera
 
 class MyRobot(MagicRobot):
     vision: Vision
+
+    # TODO: Remove Component decleration once sys id is done so its not executing at all times
+    swerve_sysid: SysIdSwerveSteer  # Translation and rotation also exist
 
     swerve_drive: SwerveDrive
 
@@ -137,6 +140,9 @@ class MyRobot(MagicRobot):
 
         self.field = Field2d()
 
+        self.signal_logger = SignalLogger()
+        self.signal_logger.enable_auto_logging(False)
+
     """
     MODE INITIALIZATION
     """
@@ -149,6 +155,18 @@ class MyRobot(MagicRobot):
         # self.oi = oi.Twitch_OI()
         # self.oi = oi.DoubleOI(self.primary, self.secondary)
         self.oi = oi.SingleOI(self.primary)
+
+        if not self.is_simulation():
+            self.signal_logger.start()
+
+    def disabled_init(self) -> None:
+        self.signal_logger.stop()
+
+    def utility_init(self) -> None:
+        self.primary = Gamepad(0)
+
+        if not self.is_simulation():
+            self.signal_logger.start()
 
     def simulation_init(self):
         """
@@ -203,6 +221,30 @@ class MyRobot(MagicRobot):
 
             if self.oi.reset_gyro():
                 self.swerve_drive.reset_yaw()  # Resets heading
+
+    def utility_periodic(self) -> None:
+        """
+        Run all exactly once per signal logger start
+
+        Run in this order top to bottom
+        - Y = quasistatic forward
+        - A = quasistatic reverse
+        - B = dynamic forward
+        - X = dynamic reverse
+        """
+        if self.primary.get_face_up_button():
+            self.swerve_sysid.quasistatic_forward()
+        elif self.primary.get_face_left_button():
+            self.swerve_sysid.quasistatic_reverse()
+        elif self.primary.get_face_right_button():
+            self.swerve_sysid.dynamic_forward()
+        elif self.primary.get_face_down_button():
+            self.swerve_sysid.dynamic_reverse()
+
+    # Y = quasistatic forward
+    # A = quasistatic reverse
+    # B = dynamic forward
+    # X = dynamic reverse
 
     def disabled_periodic(self):
         # we want to update the alliance while we are disabled so when the fms sends
